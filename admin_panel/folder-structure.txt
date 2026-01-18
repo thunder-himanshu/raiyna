@@ -1,0 +1,20 @@
+boss-admin-panel/
+├── public/
+│   └── index.html
+├── src/
+│   ├── api/                  # All API calls
+│   │   └── api.jsx
+│   ├── components/           # Reusable components
+│   │   ├── Layout.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   └── EmployeeTable.jsx
+│   ├── pages/
+│   │   ├── LoginPage.jsx
+│   │   └── DashboardPage.jsx
+│   ├── utils/
+│   │   └── auth.jsx           # Token & user management
+│   ├── App.jsx
+│   ├── index.jsx
+│   └── index.css
+├── package.jsxon
+└── vite.config.jsx

@@ -1,0 +1,22 @@
+src/
+└── routes/
+    └── v1/
+        ├── index.js                  ← MAIN ROUTER (Smart Distribution)
+        │
+        ├── admin/                    ← BOSS PANEL ONLY
+        │   ├── auth.routes.js
+        │   ├── employee.routes.js
+        │   ├── jewelleryType.routes.js
+        │   ├── dailyRate.routes.js
+        │   └── jewellery.admin.routes.js
+        │
+        ├── customer/                 ← PUBLIC WEBSITE
+        │   ├── auth.routes.js        ← Google, Facebook, WhatsApp
+        │   ├── product.routes.js     ← Live products
+        │   ├── cart.routes.js
+        │   ├── order.routes.js
+        │   └── wishlist.routes.js
+        │
+        └── api/                      ← SHARED APIs (Both Admin & Customer)
+            ├── jewellery.routes.js   ← Common product CRUD
+            └── upload.routes.js

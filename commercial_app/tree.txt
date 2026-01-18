@@ -1,0 +1,70 @@
+Folder PATH listing for volume New Volume
+Volume serial number is 2063-A3AB
+H:.
+¦   .env
+¦   .gitignore
+¦   eslint.config.js
+¦   folder-structure.txt
+¦   index.html
+¦   package-lock.json
+¦   package.json
+¦   postcss.config.cjs
+¦   README.md
+¦   tailwind.config.cjs
+¦   tree.txt
+¦   vite.config.js
+¦   
++---public
+¦       vite.svg
+¦       
++---src
+    ¦   App.css
+    ¦   App.tsx
+    ¦   index.css
+    ¦   main.jsx
+    ¦   
+    +---api
+    ¦       client.ts
+    ¦       productApi.js
+    ¦       
+    +---assets
+    ¦   ¦   react.svg
+    ¦   ¦   
+    ¦   +---images
+    +---components
+    ¦       Button.tsx
+    ¦       Collections.tsx
+    ¦       FeaturedGrid.tsx
+    ¦       FilterDrawer.tsx
+    ¦       Footer.tsx
+    ¦       GiftStore.tsx
+    ¦       Header.tsx
+    ¦       Hero.tsx
+    ¦       Newsletter.tsx
+    ¦       ProductCard.tsx
+    ¦       QuickViewModal.tsx
+    ¦       
+    +---context
+    ¦       ShopContext.tsx
+    ¦       
+    +---lib
+    ¦       data.js
+    ¦       
+    +---pages
+    ¦       About.tsx
+    ¦       Account.tsx
+    ¦       Cart.tsx
+    ¦       CategoryPage.tsx
+    ¦       Checkout.tsx
+    ¦       GiftStorePage.tsx
+    ¦       Home.tsx
+    ¦       Login.tsx
+    ¦       ProductDetail.tsx
+    ¦       ProductPage.tsx
+    ¦       Products.tsx
+    ¦       Shop.tsx
+    ¦       Success.tsx
+    ¦       
+    +---utils
+            types.ts
+            

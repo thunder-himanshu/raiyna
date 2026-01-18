@@ -1,0 +1,72 @@
+backend/
+├── src/
+│   ├── config/                  # All configurations
+│   │   ├── db.config.js
+│   │   ├── cloudinary.config.js
+│   │   ├── redis.config.js
+│   │   ├── jwt.config.js
+│   │   └── index.js             # exports all configs
+│   │
+│   ├── constants/               # HTTP status, roles, messages
+│   │   ├── httpStatus.js
+│   │   ├── roles.js
+│   │   └── index.js
+│   │
+│   ├── middleware/
+│   │   ├── auth.middleware.js    # JWT verify + role check
+│   │   ├── errorHandler.js
+│   │   ├── validateRequest.js   # Zod/Joi validation
+│   │   ├── upload.middleware.js # Multer/Cloudinary
+│   │   └── rateLimiter.js
+│   │
+│   ├── utils/
+│   │   ├── ApiResponse.js       # Standardized JSON response
+│   │   ├── ApiError.js
+│   │   ├── catchAsync.js        # Eliminates try-catch in controllers
+│   │   ├── generateToken.js
+│   │   ├── sendOTP.js
+│   │   └── logger.js            # Winston or Bunyan
+│   │
+│   ├── models/                  # Mongoose schemas
+│   │   ├── User.model.js        # Customer
+│   │   ├── Employee.model.js
+│   │   ├── Boss.model.js        # or SuperAdmin.model.js
+│   │   ├── Product.model.js
+│   │   ├── Category.model.js
+│   │   ├── Order.model.js
+│   │   └── Cart.model.js
+│   │
+│   ├── controllers/
+│   │   ├── auth/
+│   │   │   ├── customer.auth.controller.js
+│   │   │   ├── employee.auth.controller.js
+│   │   │   └── boss.auth.controller.js
+│   │   ├── admin/               # Boss + Employee shared
+│   │   ├── customer/
+│   │   └── common/
+│   │
+│   ├── routes/
+│   │   ├── v1/
+│   │   │   ├── auth.routes.js               # All login routes (customer, employee, boss)
+│   │   │   ├── admin.routes.js              # Boss + Employee (protected)
+│   │   │   ├── customer.routes.js           # Customer protected routes
+│   │   │   ├── product.routes.js
+│   │   │   ├── category.routes.js
+│   │   │   ├── order.routes.js
+│   │   │   └── index.js                     # Combine all routes
+│   │
+│   ├── services/
+│   │   ├── auth.service.js
+│   │   ├── otp.service.js
+│   │   └── email.service.js
+│   │
+│   ├── validators/              # Zod schemas
+│   │   └── auth.validator.js
+│   │
+│   ├── app.js                   # Express app setup (middleware, routes)
+│   └── server.js                # Server listener + graceful shutdown
+│
+├── .env
+├── .gitignore
+├── package.json
+└── README.md

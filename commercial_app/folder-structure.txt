@@ -1,0 +1,22 @@
+my-silver-soul/
+├─ index.html
+├─ tailwind.config.cjs
+├─ postcss.config.cjs
+├─ package.json
+├─ src/
+│  ├─ main.jsx
+│  ├─ App.jsx
+│  ├─ index.css
+│  ├─ pages/
+│  │  ├─ Home.jsx
+│  │  └─ Shop.jsx
+│  ├─ components/
+│  │  ├─ Header.jsx
+│  │  ├─ Footer.jsx
+│  │  ├─ Hero.jsx
+│  │  └─ ProductCard.jsx
+│  ├─ lib/
+│  │  └─ data.js   (sample product data)
+│  └─ assets/
+│     ├─ images/
+│     └─ icons/

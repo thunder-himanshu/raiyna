@@ -1,0 +1,58 @@
+We are building a full-stack e-commerce + internal CRM platform using MERN stack (2025 production grade).
+
+CURRENT STATUS (November 20, 2025):
+- Backend: Node.js + Express 5 + MongoDB (Mongoose) fully running on http://localhost:5000
+- Folder structure: src/config, src/controllers, src/middleware, src/models, src/routes/v1, src/utils, src/server.js inside src
+- Three user types in single User model with role field: "boss", "employee", "customer" (customer not implemented yet)
+- Boss account already created: email boss@yourcompany.com / password Boss@12345
+- Fully working features:
+  • Boss login → /api/v1/auth/boss/login (POST)
+  • Employee login → /api/v1/auth/employee/login (POST)
+  • Boss can create employee → /api/v1/auth/boss/create-employee (POST) – temporarily public
+  • JWT + refresh token system ready (generateToken.js)
+  • Full Employee CRUD for Boss (protected routes):
+    - GET    /api/v1/admin/employees
+    - PATCH  /api/v1/admin/employees/:id/block {isActive: true/false}
+    - DELETE /api/v1/admin/employees/:id
+  • JWT middleware + isBossOnly protection fully implemented (auth.middleware.js)
+  • All routes under /api/v1, health check working, Winston logger, proper error handling
+
+Feature,Status,Details
+Node.js + Express 5,Done,Latest 2025 stack
+MongoDB + Mongoose,Done,Production ready
+Boss Login,Done,boss@yourcompany.com
+Employee Login,Done,Can add products
+JWT Authentication,Done,Secure tokens
+Role-Based Access,Done,Boss vs Employee
+Employee Management,Done,"Add, Block, Delete"
+Jewellery Types Master,Done,"Boss creates Ring, Earring, etc."
+Daily Gold/Silver Rate,Done,Boss updates daily
+Live Price Calculation,Done,Auto updates ALL products
+Product Creation,Done,Boss + Employee
+Dynamic Fields,Done,"Making %, Discount %, GST %, Plating Fee"
+Image Upload (Multer + Sharp),Done,"3 sizes: thumb (60KB), medium (150KB), original"
+Unique Image Names,Done,productId_1_thumb.jpg
+Product List API,Done,With live price
+Hosting Toggle,Done,Show/hide on website
+Security,Done,Only Boss sees what they should
+CORS Fixed,Done,Frontend connects perfectly
+Error Handling,Done,Clean messages
+Folder Structure,Done,Professional & scalable
+
+
+Method,Route,Who Can Use,Purpose
+POST,/api/v1/auth/boss/login,Boss,Login
+POST,/api/v1/auth/employee/login,Employee,Login
+POST,/api/v1/auth/boss/create-employee,Boss,Create employee
+GET,/api/v1/admin/employees,Boss,List employees
+PATCH,/api/v1/admin/employees/:id/block,Boss,Block/Unblock
+DELETE,/api/v1/admin/employees/:id,Boss,Delete
+POST,/api/v1/jewellery-types/create,Boss,Create type
+GET,/api/v1/jewellery-types,Boss + Employee,Get types
+POST,/api/v1/daily-rates/update,Boss,Update today’s rate
+GET,/api/v1/daily-rates/today,Boss + Employee,Get today’s rate
+POST,/api/v1/jewellery/create,Boss + Employee,Create product + images
+GET,/api/v1/jewellery,Boss + Employee,List products + live price
+GET,/api/v1/jewellery/:id,Boss + Employee,Single product
+PATCH,/api/v1/jewellery/:id,Boss + Employee,Update product
+PATCH,/api/v1/jewellery/:id/hosting,Boss + Employee,Toggle hosting

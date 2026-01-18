@@ -1,0 +1,101 @@
+Folder PATH listing for volume New Volume
+Volume serial number is 2063-A3AB
+H:.
+¦   .env
+¦   folder-structure.txt
+¦   memory.txt
+¦   package-lock.json
+¦   package.json
+¦   routes.txt
+¦   test-db.js
+¦   tree.txt
+¦   
++---src
+¦   ¦   app.js
+¦   ¦   server.js
+¦   ¦   
+¦   +---config
+¦   ¦       cloudinary.config.js
+¦   ¦       db.config.js
+¦   ¦       
+¦   +---constants
+¦   ¦       roles.js
+¦   ¦       
+¦   +---controllers
+¦   ¦   ¦   dailyRate.controller.js
+¦   ¦   ¦   jewellery.controller.js
+¦   ¦   ¦   
+¦   ¦   +---admin
+¦   ¦   ¦       employee.controller.js
+¦   ¦   ¦       jewelleryType.controller.js
+¦   ¦   ¦       
+¦   ¦   +---auth
+¦   ¦   ¦       boss.auth.controller.js
+¦   ¦   ¦       customer.auth.controller.js
+¦   ¦   ¦       employee.auth.controller.js
+¦   ¦   ¦       
+¦   ¦   +---customer
+¦   ¦           customer.product.controller.js
+¦   ¦           
+¦   +---middleware
+¦   ¦       auth.middleware.js
+¦   ¦       errorHandler.js
+¦   ¦       upload.middleware.js
+¦   ¦       validateRequest.js
+¦   ¦       
+¦   +---models
+¦   ¦       DailyRate.model.js
+¦   ¦       Jewellery.model.js
+¦   ¦       JewelleryType.model.js
+¦   ¦       User.model.js
+¦   ¦       
+¦   +---routes
+¦   ¦   +---v1
+¦   ¦       ¦   admin.routes.js
+¦   ¦       ¦   auth.routes.js
+¦   ¦       ¦   dailyRate.routes.js
+¦   ¦       ¦   index.js
+¦   ¦       ¦   jewellery.routes.js
+¦   ¦       ¦   jewelleryType.routes.js
+¦   ¦       ¦   
+¦   ¦       +---admin
+¦   ¦       +---api
+¦   ¦       +---customer
+¦   ¦               customer.product.routes.js
+¦   ¦               
+¦   +---services
+¦   +---uploads
+¦   ¦   +---products
+¦   ¦   ¦   +---compressed
+¦   ¦   ¦   ¦       692579ae8dc45294fb6cb093_81cd34ab_compressed.png
+¦   ¦   ¦   ¦       692579ae8dc45294fb6cb093_8509531a_compressed.webp
+¦   ¦   ¦   ¦       692579ae8dc45294fb6cb093_cc073e63_compressed.jpg
+¦   ¦   ¦   ¦       6926c28f1a0034880390bac7_069e7fd0_compressed.webp
+¦   ¦   ¦   ¦       
+¦   ¦   ¦   +---original
+¦   ¦   ¦   ¦       692579ae8dc45294fb6cb093_81cd34ab.png
+¦   ¦   ¦   ¦       692579ae8dc45294fb6cb093_8509531a.webp
+¦   ¦   ¦   ¦       692579ae8dc45294fb6cb093_cc073e63.jpg
+¦   ¦   ¦   ¦       6926c28f1a0034880390bac7_069e7fd0.webp
+¦   ¦   ¦   ¦       
+¦   ¦   ¦   +---thumbnails
+¦   ¦   ¦           692579ae8dc45294fb6cb093_81cd34ab_thumbnail.png
+¦   ¦   ¦           692579ae8dc45294fb6cb093_8509531a_thumbnail.webp
+¦   ¦   ¦           692579ae8dc45294fb6cb093_cc073e63_thumbnail.jpg
+¦   ¦   ¦           6926c28f1a0034880390bac7_069e7fd0_thumbnail.webp
+¦   ¦   ¦           
+¦   ¦   +---temp
+¦   +---utils
+¦   ¦       auth.jsx
+¦   ¦       generateToken.js
+¦   ¦       logger.js
+¦   ¦       
+¦   +---validators
+¦           auth.validator.js
+¦           
++---uploads
+    +---products
+    ¦   +---compressed
+    ¦   +---original
+    ¦   +---thumbnails
+    +---temp

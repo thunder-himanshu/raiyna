@@ -1,0 +1,129 @@
+/**
+ * POST /api/v1/customer/orders/:id/verify-payment
+ * Verify Razorpay payment and update order status
+ */
+const verifyPayment = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+    const userId = req.user.id;
+
+    // 1. Validate input
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({
+        success: false,
+        message: "Missing payment details",
+      });
+    }
+
+    // 2. Find order (ensure it belongs to authenticated user)
+    const order = await Order.findOne({ _id: id, user: userId });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    // 3. Check if payment already verified (idempotency)
+    if (order.payment_status === "paid") {
+      return res.json({
+        success: true,
+        message: "Payment already verified",
+        data: { order },
+      });
+    }
+
+    // 4. Find payment transaction
+    const transaction = await PaymentTransaction.findOne({
+      order: order._id,
+      razorpay_order_id,
+    });
+
+    if (!transaction) {
+      return res.status(404).json({
+        success: false,
+        message: "Payment transaction not found",
+      });
+    }
+
+    // 5. Check if payment already processed (idempotency at transaction level)
+    if (transaction.razorpay_payment_id) {
+      // Payment ID already recorded - check if it's the same
+      if (transaction.razorpay_payment_id === razorpay_payment_id) {
+        return res.json({
+          success: true,
+          message: "Payment already processed",
+          data: { order },
+        });
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: "Payment mismatch - order already paid with different payment",
+        });
+      }
+    }
+
+    // 6. Verify Razorpay signature
+    const isValid = verifyPaymentSignature(
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature
+    );
+
+    if (!isValid) {
+      // Mark payment as failed
+      transaction.status = "failed";
+      transaction.failure_reason = "Invalid signature";
+      await transaction.save();
+
+      return res.status(400).json({
+        success: false,
+        message: "Payment verification failed - invalid signature",
+      });
+    }
+
+    // 7. Update payment transaction
+    transaction.razorpay_payment_id = razorpay_payment_id;
+    transaction.razorpay_signature = razorpay_signature;
+    transaction.status = "success";
+    await transaction.save();
+
+    // 8. Update order
+    order.payment_status = "paid";
+    order.order_status = "confirmed";
+    order.payment_id = razorpay_payment_id;
+    order.stock_deducted = true; // Stock already reduced during order creation
+    await order.save();
+
+    // 9. Return success
+    res.json({
+      success: true,
+      message: "Payment verified successfully",
+      data: {
+        order: {
+          _id: order._id,
+          order_number: order.order_number,
+          payment_status: order.payment_status,
+          order_status: order.order_status,
+          total: order.pricing.total,
+        },
+      },
+    });
+  } catch (error) {
+    console.error("Verify payment error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Payment verification failed",
+      error: process.env.NODE_ENV === "development" ? error.message : undefined,
+    });
+  }
+};
+
+module.exports = {
+  createOrder,
+  getOrders,
+  getOrderById,
+  verifyPayment,
+};
